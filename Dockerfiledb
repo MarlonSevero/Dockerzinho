@@ -1,0 +1,9 @@
+FROM mariadb:10.11
+ENV MARIADB_ROOT_PASSWORD=123456
+
+ENV MARIADB_DATABASE=backup
+ENV MARIADB_USER=express
+ENV MARIADB_PASSWORD=AllSafe0!
+EXPOSE 3306
+COPY ./db/backup.sql /docker-entrypoint-initdb.d/
+VOLUME [ "/var/lib/mysql" ]
